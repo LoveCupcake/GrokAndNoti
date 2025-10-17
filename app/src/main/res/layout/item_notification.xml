@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:paddingStart="16dp"
+    android:paddingTop="12dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="12dp">
+
+    <!-- Notification Type Icon (Like, Repost, Follow, etc.) -->
+    <ImageView
+        android:id="@+id/iv_notification_icon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginEnd="12dp"
+        android:contentDescription="Notification type"
+        android:src="@drawable/ic_like"
+        app:tint="#F91880"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:tint="#F91880" />
+
+    <!-- User Avatar(s) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_avatar"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:layout_constraintStart_toEndOf="@id/iv_notification_icon"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_user_avatar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="User avatar"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/ic_default_avatar" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Additional Avatar (for multiple users) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cv_avatar_2"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="-12dp"
+        android:layout_marginTop="4dp"
+        android:visibility="gone"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        app:layout_constraintStart_toEndOf="@id/cv_avatar"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/iv_user_avatar_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="User avatar"
+            android:scaleType="centerCrop" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Notification Text -->
+    <TextView
+        android:id="@+id/tv_notification_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:textColor="#E7E9EA"
+        android:textSize="15sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/cv_avatar"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="John Doe and 5 others liked your post" />
+
+    <!-- Tweet Content (if applicable) -->
+    <TextView
+        android:id="@+id/tv_tweet_content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:textColor="#71767B"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toStartOf="@id/iv_tweet_image"
+        app:layout_constraintStart_toEndOf="@id/cv_avatar"
+        app:layout_constraintTop_toBottomOf="@id/tv_notification_text"
+        tools:text="This is the content of the tweet that was liked or replied to..."
+        tools:visibility="visible" />
+
+    <!-- Tweet Image Thumbnail (if applicable) -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/iv_tweet_image"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:visibility="gone"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="0dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_notification_text"
+        tools:visibility="visible">
+
+        <ImageView
+            android:id="@+id/iv_tweet_thumbnail"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:contentDescription="Tweet image"
+            android:scaleType="centerCrop"
+            tools:src="@drawable/image" />
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- Timestamp -->
+    <TextView
+        android:id="@+id/tv_timestamp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="4dp"
+        android:textColor="#71767B"
+        android:textSize="13sp"
+        app:layout_constraintStart_toEndOf="@id/cv_avatar"
+        app:layout_constraintTop_toBottomOf="@id/tv_tweet_content"
+        tools:text="2h" />
+
+    <!-- Follow Button (for follow notifications) -->
+    <Button
+        android:id="@+id/btn_follow"
+        android:layout_width="wrap_content"
+        android:layout_height="32dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_follow_button"
+        android:minWidth="80dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="Follow"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:visibility="visible" />
+
+    <!-- Unread Indicator -->
+    <View
+        android:id="@+id/unread_indicator"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/bg_unread_indicator"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/iv_notification_icon"
+        app:layout_constraintEnd_toStartOf="@id/iv_notification_icon"
+        app:layout_constraintTop_toTopOf="@id/iv_notification_icon"
+        tools:visibility="visible" />
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_marginTop="12dp"
+        android:background="#2F3336"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_timestamp" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
